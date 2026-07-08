@@ -1,0 +1,255 @@
+.card-section .card-content-center{
+	align-items: center;
+  	text-align: center;
+}
+
+.card-section .card-content-left{
+	align-items: flex-start;
+  	text-align: left;
+}
+
+.card-section .card-content-right{
+	align-items: flex-end;
+  	text-align: right;
+}
+
+/* HORIZONTAL STYLES */
+
+.card.hoz-card{
+    height: auto;
+}
+.card-img-link{
+    display:block;
+    height:100%;
+}
+.card.hoz-card img {
+    width: 100%;
+    object-fit: cover;
+    height: 100%;
+}
+
+/* COVER CARD STYLES */
+
+/* HOVER CARD */
+
+    .hover-card {
+        --img-scale-start: 1;
+        --img-scale-hover: 1.2;
+
+        --overlay-bg: rgba(0, 0, 0, 0.7);
+        --overlay-opacity-start: 0;
+        --overlay-opacity-hover: 1;
+
+        --content-opacity-start: 0;
+        --content-opacity-hover: 1;
+
+        --content-transform-start: translateX(-20%);
+        --content-transform-hover: translateX(0);
+
+        --title-delay: 0.05s;
+        --description-delay: 0.12s;
+        --link-delay: 0.18s;
+
+        position: relative;
+        overflow: hidden;
+        margin: 0;
+        background-color: black;
+        aspect-ratio: 5/7;
+    }
+
+    .hover-card .zoom {
+        position: relative;
+        overflow: hidden;
+        width: 100%;
+        height: 100%;
+        display: block;
+        z-index: 0;
+    }
+
+    .hover-card .zoom img {
+        object-fit: cover;
+        width: 100%;
+        height: 100%;
+        display: block;
+        transition: transform 0.5s ease;
+        transform: scale(var(--img-scale-start));
+    }
+
+    .hover-card:hover .zoom img {
+        transform: scale(var(--img-scale-hover));
+    }
+
+    .hover-card .card-section {
+        position: absolute;
+        inset: 0;
+        background-color: var(--overlay-bg);
+        display: flex;
+        flex-direction: column;
+        justify-content: end;
+        color: #fff;
+        opacity: var(--overlay-opacity-start);
+        transition: opacity 0.5s ease;
+    }
+
+    .hover-card:hover .card-section {
+        opacity: var(--overlay-opacity-hover);
+    }
+
+    .hover-card .card-title,
+    .hover-card .card-description,
+    .hover-card .card-link {
+        opacity: var(--content-opacity-start);
+        transform: var(--content-transform-start);
+        transition: opacity 0.4s ease, transform 0.4s ease;
+    }
+
+    .hover-card:hover .card-title,
+    .hover-card:hover .card-description,
+    .hover-card:hover .card-link {
+        opacity: var(--content-opacity-hover);
+        transform: var(--content-transform-hover);
+    }
+
+    .hover-card .card-title {
+        transition-delay: var(--title-delay);
+    }
+
+    .hover-card .card-description {
+        transition-delay: var(--description-delay);
+    }
+
+    .hover-card .card-link {
+        transition-delay: var(--link-delay);
+    }
+
+    /* Reverse / reveal-out variant */
+    .hover-card.reverse {
+        --img-scale-start: 1.2;
+        --img-scale-hover: 1;
+
+        --overlay-bg: rgba(0, 0, 0, 0.75);
+        --overlay-opacity-start: 1;
+        --overlay-opacity-hover: 0;
+
+        --content-opacity-start: 1;
+        --content-opacity-hover: 0;
+
+        --content-transform-start: translateX(0);
+        --content-transform-hover: translateX(-120%);
+
+        --title-delay: 0s;
+        --description-delay: 0.05s;
+        --link-delay: 0.1s;
+    }
+
+
+/* GRADIENT CARD */
+
+.gradient-card {
+  position: relative;
+  width: 100%;
+  height: 420px;
+  cursor: pointer;
+  overflow: hidden;
+  display: block;
+}
+
+/* --- Background layer --- */
+.gradient-card-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.gradient-card-bg img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Base gradient layer (always visible) */
+.gradient-card-gradient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+
+/* Bottom gradient (initial look) */
+.gradient-card-gradient::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0),
+    rgba(0,0,0,0.7) 50%
+  );
+}
+
+/* Top gradient (hover look) that fades in + moves up */
+.gradient-card-gradient::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(0,0,0,0),
+     rgba(0,0,0,1) 50%
+  );
+  opacity: 0;
+  transform: translateY(18px); /* starts slightly lower */
+  transition: opacity 0.4s ease, transform 0.4s ease;
+  will-change: opacity, transform;
+}
+/* --- Content overlay: centers everything as a group --- */
+.gradient-card-section {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+    text-align: center;
+    padding: 40px;
+}
+/* --- Title starts centered, then lifts on hover --- */
+.gradient-card-title {
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 2rem;
+  margin-bottom:1rem;
+  transform: translateY(40px);
+  transition: transform 0.4s ease;
+}
+.gradient-card-title .sub-title{
+	font-size:1.5rem;
+}
+/* --- Hidden items slide in on hover --- */
+.card-description {
+  color: #fff;
+  font-size: 1rem;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.card-cta {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+/* Hover states */
+.gradient-card:hover .gradient-card-title {
+  transform: translateY(0); /* move title up */
+}
+.gradient-card:hover .card-description,
+.gradient-card:hover .card-cta {
+  opacity: 1;
+  transform: translateY(0);
+}
+.gradient-card:hover .gradient-card-gradient::after {
+  opacity: 1;
+  transform: translateY(0);
+}
