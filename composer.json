@@ -1,5 +1,5 @@
 {
-    "name": "antlion/elemental-card",
+    "name": "antlion/element-card",
     "description": "A simple Foundation Card for Silverstripe Elemental. Intended for use with Elemental Grid.",
     "license": "BSD-3-Clause",
     "type": "silverstripe-vendormodule",
