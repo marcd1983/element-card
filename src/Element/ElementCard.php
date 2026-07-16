@@ -5,7 +5,7 @@ namespace Antlion\ElementCard\Elements;
 use SilverStripe\Assets\Image;
 use SilverStripe\Forms\FieldList;
 use DNADesign\Elemental\Models\BaseElement;
-use SilverStripe\LinkField\Form\LinkField;
+use SilverStripe\LinkField\Form\MultiLinkField;
 use SilverStripe\LinkField\Models\Link;
 use SilverStripe\Forms\DropdownField;
 use SilverStripe\Forms\HeaderField;
@@ -18,9 +18,7 @@ use App\Forms\InlineColorField;
  * @property string $BackgroundColor
  * @property string $HorizontalAlignment
  * @property int $ImageID
- * @property int $ElementLinkID
  * @method Image Image()
- * @method Link ElementLink()
  */
 class ElementCard extends BaseElement
 {
@@ -72,7 +70,10 @@ class ElementCard extends BaseElement
      */
     private static array $has_one = [
         'Image' => Image::class,
-        'ElementLink' => Link::class,
+    ];
+
+    private static $has_many = [
+        'Links' => Link::class . '.Owner',
     ];
 
      /**
@@ -81,7 +82,7 @@ class ElementCard extends BaseElement
      */
     private static array $owns = [
         'Image',
-        'ElementLink',
+        'Links',
     ];
 
     /**
@@ -89,7 +90,7 @@ class ElementCard extends BaseElement
      * @config
      */
     private static $cascade_duplicates = [
-        'ElementLink',
+        'Links',
     ];
 
     /**
@@ -97,7 +98,7 @@ class ElementCard extends BaseElement
      * @config
      */
     private static array $cascade_deletes = [
-        'ElementLink',
+        'Links',
     ];
 
     public function getCMSFields(): FieldList
@@ -106,8 +107,8 @@ class ElementCard extends BaseElement
             $fields->dataFieldByName('Content')->setTitle('Description')->setRows(8);
             $fields->dataFieldByName('Image')->setFolderName('Uploads/Elements/Card');
             $fields->replaceField(
-                'ElementLinkID',
-                LinkField::create('ElementLink')->setTitle('Link')
+                'Links',
+                MultiLinkField::create('Links')->setTitle('Links')
             );
         });
 
