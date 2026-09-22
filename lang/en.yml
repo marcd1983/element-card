@@ -1,0 +1,15 @@
+en:
+  Antlion\ElementCard\Elements\ElementCard:
+    BlockType: Card
+    PLURALNAME: Cards
+    PLURALS:
+      one: 'A Card'
+      other: '{count} Cards'
+    SINGULARNAME: Card
+    db_BackgroundColor: 'Background color'
+    db_CardAppearance: 'Card appearance'
+    db_Content: Content
+    db_HorizontalAlignment: 'Horizontal alignment'
+    db_Theme: Theme
+    has_many_Links: Links
+    has_one_Image: Image
